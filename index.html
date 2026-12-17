@@ -45,7 +45,8 @@ const team=[
 ['omar','Tester','Omar','build','مختبر|tester|تيستر|عمر|omar'],
 ['jana','Quality','Jana','review','جوده|quality|كواليتي|جني|jana'],
 ['salma','Analyst','Salma','review','محلل|analyst|اناليست|سلمي|salma']];
-const female=['laila','jana','salma'];
+// طبقة وسرعة صوت لكل واحد
+const tone={rami:[0.7,0.95],laila:[1.25,1],adam:[0.55,0.9],karim:[0.95,1.08],youssef:[1.05,1.12],omar:[0.8,1.02],jana:[1.45,0.95],salma:[1.1,1.08]};
 const $=i=>document.getElementById(i);
 const say_=t=>$('s').textContent=t;
 const norm=t=>t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'');
@@ -76,24 +77,22 @@ function listen(){
   try{r.start();if(current)light(current,'Listening...')}catch{}
 }
 function stopAll(){turn++;busy=false;speechSynthesis.cancel();const r=rec;rec=null;try{r?.abort()}catch{}}
-async function finish(id,n){
-  const {count,error}=await db.from('tasks').select('id',{count:'exact',head:true}).eq('assignee_id',id).neq('status','مكتملة');
-  if(n!==turn)return;
-  busy=false;light();current=null;
-  if(!error&&count===0)place(id,'rest');
-  listen(); // مستني أي نداء بالاسم
+function finish(){ // الموظف يفضل مكانه ويستنى ردك
+  busy=false;light(current,'Listening...');listen();
 }
 function speak(text,id,n){
   light(id,'Speaking...');say_(text);
   const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0600-\u06FF]/.test(text)?'ar-EG':'en-US';
-  u.voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith(u.lang.slice(0,2)))||null;
-  u.pitch=female.includes(id)?1.3:0.8;u.onend=u.onerror=()=>{if(n===turn)finish(id,n)};speechSynthesis.speak(u);
+  const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(u.lang.slice(0,2)));
+  if(vs.length)u.voice=vs[team.findIndex(t=>t[0]===id)%vs.length];
+  [u.pitch,u.rate]=tone[id];u.onend=u.onerror=()=>{if(n===turn)finish()};speechSynthesis.speak(u);
 }
 async function handle(heard){
   const t=norm(heard);
   const m=team.find(x=>new RegExp('^\\s*(يا\\s+|hey\\s+)?(استاذ\\s+|بشمهندس\\s+)?(ال)?('+x[4]+')(?![a-z\\u0621-\\u064a])').test(t));
   if(m)call(m[0]);
   if(!current)return;
+  if(/^\s*(خلاص|شكرا|مع السلامه|bye|thanks)\s*$/.test(t)){stopAll();current=null;light();say_('');return listen()}
   const id=current,n=++turn;busy=true;try{rec.abort()}catch{}light(id,'Listening...');say_(heard);
   const {data,error}=await db.functions.invoke('voice',{body:{to:id,text:heard}});
   if(n!==turn)return;
