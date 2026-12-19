@@ -1,0 +1,284 @@
+[
+  {
+    "name": "brainstorming",
+    "employees": [
+      "adam",
+      "rami"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/brainstorming",
+    "skill_md_bytes": 17707,
+    "files": 8,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "canvas-design",
+    "employees": [],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/canvas-design",
+    "skill_md_bytes": 11939,
+    "files": 29,
+    "excluded_binary_files": 54
+  },
+  {
+    "name": "dispatching-parallel-agents",
+    "employees": [
+      "rami"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/dispatching-parallel-agents",
+    "skill_md_bytes": 6078,
+    "files": 1,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "docx",
+    "employees": [
+      "karim",
+      "salma"
+    ],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/docx",
+    "skill_md_bytes": 7488,
+    "files": 61,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "finishing-a-development-branch",
+    "employees": [
+      "youssef"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/finishing-a-development-branch",
+    "skill_md_bytes": 11376,
+    "files": 1,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "frontend-design",
+    "employees": [
+      "youssef"
+    ],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/frontend-design",
+    "skill_md_bytes": 9390,
+    "files": 2,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "internal-comms",
+    "employees": [
+      "laila"
+    ],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/internal-comms",
+    "skill_md_bytes": 1511,
+    "files": 6,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "mcp-builder",
+    "employees": [],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/mcp-builder",
+    "skill_md_bytes": 11129,
+    "files": 11,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "pdf",
+    "employees": [
+      "karim",
+      "salma"
+    ],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/pdf",
+    "skill_md_bytes": 8058,
+    "files": 12,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "pptx",
+    "employees": [],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/pptx",
+    "skill_md_bytes": 28365,
+    "files": 58,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "receiving-code-review",
+    "employees": [
+      "youssef"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/receiving-code-review",
+    "skill_md_bytes": 6203,
+    "files": 1,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "requesting-code-review",
+    "employees": [
+      "jana"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/requesting-code-review",
+    "skill_md_bytes": 2522,
+    "files": 2,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "skill-creator",
+    "employees": [],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/skill-creator",
+    "skill_md_bytes": 33168,
+    "files": 18,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "subagent-driven-development",
+    "employees": [
+      "rami"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/subagent-driven-development",
+    "skill_md_bytes": 19980,
+    "files": 16,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "systematic-debugging",
+    "employees": [
+      "adam",
+      "youssef"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/systematic-debugging",
+    "skill_md_bytes": 9536,
+    "files": 6,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "test-driven-development",
+    "employees": [
+      "youssef"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/test-driven-development",
+    "skill_md_bytes": 9578,
+    "files": 2,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "using-git-worktrees",
+    "employees": [
+      "youssef"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/using-git-worktrees",
+    "skill_md_bytes": 8671,
+    "files": 1,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "verification-before-completion",
+    "employees": [
+      "omar"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/verification-before-completion",
+    "skill_md_bytes": 3646,
+    "files": 1,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "web-artifacts-builder",
+    "employees": [
+      "youssef"
+    ],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/web-artifacts-builder",
+    "skill_md_bytes": 3087,
+    "files": 4,
+    "excluded_binary_files": 1
+  },
+  {
+    "name": "webapp-testing",
+    "employees": [
+      "omar"
+    ],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/webapp-testing",
+    "skill_md_bytes": 3913,
+    "files": 6,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "writing-plans",
+    "employees": [
+      "rami"
+    ],
+    "license": "MIT",
+    "license_reviewed_by": "laila",
+    "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "source_path": "skills/writing-plans",
+    "skill_md_bytes": 10307,
+    "files": 1,
+    "excluded_binary_files": 0
+  },
+  {
+    "name": "xlsx",
+    "employees": [
+      "salma"
+    ],
+    "license": "Apache-2.0",
+    "license_reviewed_by": "laila",
+    "source": "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/xlsx",
+    "skill_md_bytes": 9770,
+    "files": 53,
+    "excluded_binary_files": 0
+  }
+]
