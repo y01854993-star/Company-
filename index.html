@@ -23,6 +23,9 @@ h2{margin:0;font-size:11px;font-weight:400;color:#85878c;text-align:center}
 .d.on{border-color:#3ddc84}.d.on i{display:block}
 .d i::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:4px}
 p{margin:0;min-height:2.6em;text-align:center;font-size:13px;color:#a9abb0}
+.d em{display:block;font-style:normal;font-size:10px;color:#c9a96a;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.d{min-width:0}
+#break .d em{font-size:8px;line-height:1.1}
 </style></head><body>
 <main>
 <section class="wide"><h2>Meeting Room</h2><div class="in" id="meet"></div></section>
@@ -51,11 +54,27 @@ const $=i=>document.getElementById(i);
 const say_=t=>$('s').textContent=t;
 const norm=t=>t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'');
 const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-let db,current=null,busy=false,started=false,rec,turn=0;
+let db,current=null,busy=false,started=false,rec,turn=0,idle=null;
+const open_={}; // مين عنده مهمة مفتوحة
+async function refresh(){ // الحالة الحقيقية من Supabase
+  const {data,error}=await db.from('tasks').select('title,assignee_id,status').order('id',{ascending:false});
+  if(error)return;
+  for(const [id,,,room] of team){
+    const mine=data.filter(x=>x.assignee_id===id),o=mine.find(x=>x.status!=='مكتملة');
+    open_[id]=!!o;
+    box[id].querySelector('em').textContent=o?(o.status==='قيد التنفيذ'?'Working: ':'Waiting: ')+o.title:mine[0]?'Done: '+mine[0].title:'Idle';
+    place(id,o||id===current?room:'rest');
+  }
+}
+function notify(n){ // إشعار من موظف محتاجك
+  if(busy)return;say_(n.body);light(n.employee,'Needs you');
+  const u=new SpeechSynthesisUtterance(n.body);u.lang='ar-EG';[u.pitch,u.rate]=tone[n.employee]||[1,1];speechSynthesis.speak(u);
+}
+function close(){stopAll();current=null;light();if(db&&started)refresh()}
 const box={};
 for(const [id,role,name,room] of team){
   const d=document.createElement('div');d.className='d';
-  d.innerHTML=`<b>${role}</b><small>${name}</small><i></i>`;
+  d.innerHTML=`<b>${role}</b><small>${name}</small><em></em><i></i>`;
   d.onclick=()=>tap(id);box[id]=d;$(room).append(d);
 }
 function place(id,room){ // يحافظ على ترتيب الفريق جوه الغرفة
@@ -68,7 +87,8 @@ function light(id,state){
 }
 function call(id){current=id;place(id,team.find(t=>t[0]===id)[3])}
 function listen(){
-  if(busy||!started)return;
+  if(busy||!started||!current)return;
+  if(!idle)idle=setTimeout(()=>{close();say_('')},8000); // سكوت = قفل المايك
   try{rec?.abort()}catch{}
   const r=rec=new R();r.lang='ar-EG';
   r.onresult=e=>handle(e.results[0][0].transcript);
@@ -76,9 +96,12 @@ function listen(){
   r.onend=()=>{if(rec===r&&!busy&&started)setTimeout(()=>{if(rec===r)listen()},300)};
   try{r.start();if(current)light(current,'Listening...')}catch{}
 }
-function stopAll(){turn++;busy=false;speechSynthesis.cancel();const r=rec;rec=null;try{r?.abort()}catch{}}
-function finish(){ // الموظف يفضل مكانه ويستنى ردك
-  busy=false;light(current,'Listening...');listen();
+function stopAll(){clearTimeout(idle);idle=null;turn++;busy=false;speechSynthesis.cancel();const r=rec;rec=null;try{r?.abort()}catch{}}
+let next=null;
+async function finish(){
+  busy=false;await refresh();
+  if(next){const to=next;next=null;call(to);return ask('(المدير حوّلني ليك، رحّب بيا)',to)}
+  light(current,'Listening...');listen();
 }
 function speak(text,id,n){
   light(id,'Speaking...');say_(text);
@@ -92,16 +115,24 @@ async function handle(heard){
   const m=team.find(x=>new RegExp('^\\s*(يا\\s+|hey\\s+)?(استاذ\\s+|بشمهندس\\s+)?(ال)?('+x[4]+')(?![a-z\\u0621-\\u064a])').test(t));
   if(m)call(m[0]);
   if(!current)return;
-  if(/^\s*(خلاص|شكرا|مع السلامه|bye|thanks)\s*$/.test(t)){stopAll();current=null;light();say_('');return listen()}
-  const id=current,n=++turn;busy=true;try{rec.abort()}catch{}light(id,'Listening...');say_(heard);
-  const {data,error}=await db.functions.invoke('voice',{body:{to:id,text:heard}});
+  clearTimeout(idle);idle=null;
+  if(/^\s*(خلاص|خلصت|تمام كده|اقفل|شكرا|انهي الاجتماع|مع السلامه|bye|thanks)(\s+(خلاص|كده|المايك|شكرا))*\s*$/.test(t)){
+    const id=current;stopAll();const u=new SpeechSynthesisUtterance('تَمَامْ');u.lang='ar-EG';[u.pitch,u.rate]=tone[id];speechSynthesis.speak(u);
+    current=null;light();say_('');return refresh();
+  }
+  ask(heard,current);
+}
+async function ask(text,id){
+  clearTimeout(idle);idle=null;const n=++turn;busy=true;try{rec?.abort()}catch{}light(id,'Listening...');
+  const {data,error}=await db.functions.invoke('voice',{body:{to:id,text}});
   if(n!==turn)return;
-  if(error){const d=await error.context?.json?.().catch(()=>null);say_(d?.error||error.message);busy=false;current=null;light();setTimeout(listen,4000);return}
-  speak(data.reply,id,n);
+  if(error){const d=await error.context?.json?.().catch(()=>null);close();say_(d?.error||error.message);return}
+  next=data.transfer;speak(data.reply,id,n);
 }
 async function tap(id){
   if(!R)return say_('افتح الصفحة في Chrome');
   stopAll();call(id);light(id,'Listening...');say_('');
+  if(db&&started)db.from('notifications').update({handled:true}).eq('employee',id).eq('handled',false);
   if(started)return listen();
   speechSynthesis.speak(new SpeechSynthesisUtterance(''));
   try{
@@ -110,7 +141,7 @@ async function tap(id){
     if(!s){const r=await db.auth.signInAnonymously();if(r.error)throw r.error;s=r.data.session}
     const c=await db.rpc('claim_device');if(c.error)throw c.error;
     if(!c.data)return say_('جهاز غير معروف: '+s.user.id);
-    started=true;say_('');listen();
+    started=true;say_('');await refresh();db.channel('n').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications'},p=>notify(p.new)).subscribe();setInterval(()=>{if(!busy)refresh()},10000);listen();
   }catch(e){light();say_(e.message)}
 };
 </script></body></html>
