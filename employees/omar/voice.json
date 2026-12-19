@@ -1,0 +1,27 @@
+{
+  "voiceName": null,
+  "rate": 1,
+  "pitch": 1,
+  "fallback": "default Arabic voice",
+  "pronunciation": {
+    "HR": "إِيتْش آر",
+    "Manager": "مَانِجَر",
+    "Thinker": "ثِنْكَر",
+    "Researcher": "رِيسِيرْتْشَر",
+    "Developer": "دِيفِيلُوبَر",
+    "Tester": "تِسْتَر",
+    "Quality": "كْوَالِتِي",
+    "Analyst": "أَنَالِيسْت",
+    "Rami": "رَامِي",
+    "Layla": "لَيْلَى",
+    "Adam": "آدَم",
+    "Karim": "كَرِيم",
+    "Youssef": "يُوسُف",
+    "Omar": "عُمَر",
+    "Jana": "جَنَى",
+    "Salma": "سَلْمَى",
+    "Supabase": "سُوبَابِيس",
+    "GitHub": "جِيت هَاب",
+    "API": "إِيه بِي آي"
+  }
+}
