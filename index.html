@@ -35,6 +35,7 @@ p{margin:0;min-height:2.6em;text-align:center;font-size:13px;color:#a9abb0}
 <section id="break"><h2>Break Room</h2><div class="in" id="rest"></div></section>
 </main>
 <p id="s">المس أي مربع عشان تكلم صاحبه</p>
+<p><a href="skills.html" style="color:#8e9096">Skills</a> | <a href="voices.html" style="color:#8e9096">Voices</a></p>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const URL_="https://vxdanxxypwveuareptfp.supabase.co",KEY="sb_publishable_xc7jt60BZ68KgF74uTpePQ_khSmZsJs";
@@ -103,12 +104,16 @@ async function finish(){
   if(next){const to=next;next=null;call(to);return ask('(المدير حوّلني ليك، رحّب بيا)',to)}
   light(current,'Listening...');listen();
 }
-function speak(text,id,n){
-  light(id,'Speaking...');say_(text);
-  const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0600-\u06FF]/.test(text)?'ar-EG':'en-US';
-  const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(u.lang.slice(0,2)));
-  if(vs.length)u.voice=vs[team.findIndex(t=>t[0]===id)%vs.length];
-  [u.pitch,u.rate]=tone[id];u.onend=u.onerror=()=>{if(n===turn)finish()};speechSynthesis.speak(u);
+const DICT={"HR":"إِيتْش آر","Manager":"مَانِجَر","Thinker":"ثِنْكَر","Researcher":"رِيسِيرْتْشَر","Developer":"دِيفِيلُوبَر","Tester":"تِسْتَر","Quality":"كْوَالِتِي","Analyst":"أَنَالِيسْت","Rami":"رَامِي","Layla":"لَيْلَى","Adam":"آدَم","Karim":"كَرِيم","Youssef":"يُوسُف","Omar":"عُمَر","Jana":"جَنَى","Salma":"سَلْمَى","Supabase":"سُوبَابِيس","GitHub":"جِيت هَاب","API":"إِيه بِي آي"};let VS={};
+async function loadVoices(){const {data}=await db.from('voice_settings').select('*');(data||[]).forEach(v=>VS[v.employee]=v)}
+function dict(t,id){const d=(VS[id]&&VS[id].dict)||DICT;for(const k in d)t=t.split(k).join(d[k]);return t}
+function speak(shown,text,id,n){
+  const all=speechSynthesis.getVoices(),ar=all.filter(v=>v.lang.startsWith('ar')),s=VS[id];
+  const v=s&&s.voice_name?all.find(x=>x.name===s.voice_name):null;
+  const warn=s&&s.voice_name&&!v?'[Voice '+s.voice_name+' not on this device, using default Arabic voice]':'';
+  light(id,'Speaking...');say_(shown+(warn?'\n'+warn:''));
+  const u=new SpeechSynthesisUtterance(dict(text,id));u.lang='ar-EG';u.voice=v||ar[0]||null;
+  [u.pitch,u.rate]=s?[s.pitch,s.rate]:tone[id];u.onend=u.onerror=()=>{if(n===turn)finish()};speechSynthesis.speak(u);
 }
 async function handle(heard){
   const t=norm(heard);
@@ -127,7 +132,7 @@ async function ask(text,id){
   const {data,error}=await db.functions.invoke('voice',{body:{to:id,text}});
   if(n!==turn)return;
   if(error){const d=await error.context?.json?.().catch(()=>null);close();say_(d?.error||error.message);return}
-  next=data.transfer;speak(data.reply,id,n);
+  next=data.transfer;speak(data.display??data.reply,data.spoken??data.reply,id,n);
 }
 async function tap(id){
   if(!R)return say_('افتح الصفحة في Chrome');
@@ -141,7 +146,7 @@ async function tap(id){
     if(!s){const r=await db.auth.signInAnonymously();if(r.error)throw r.error;s=r.data.session}
     const c=await db.rpc('claim_device');if(c.error)throw c.error;
     if(!c.data)return say_('جهاز غير معروف: '+s.user.id);
-    started=true;say_('');await refresh();db.channel('n').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications'},p=>notify(p.new)).subscribe();setInterval(()=>{if(!busy)refresh()},10000);listen();
+    started=true;say_('');await refresh();await loadVoices();db.channel('n').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications'},p=>notify(p.new)).subscribe();setInterval(()=>{if(!busy)refresh()},10000);listen();
   }catch(e){light();say_(e.message)}
 };
 </script></body></html>
