@@ -11,7 +11,8 @@
     "source_path": "skills/brainstorming",
     "skill_md_bytes": 17707,
     "files": 8,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "canvas-design",
@@ -22,7 +23,8 @@
     "source_path": "skills/canvas-design",
     "skill_md_bytes": 11939,
     "files": 29,
-    "excluded_binary_files": 54
+    "excluded_binary_files": 0,
+    "binary_files_added": 54
   },
   {
     "name": "dispatching-parallel-agents",
@@ -35,7 +37,8 @@
     "source_path": "skills/dispatching-parallel-agents",
     "skill_md_bytes": 6078,
     "files": 1,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "docx",
@@ -49,7 +52,8 @@
     "source_path": "skills/docx",
     "skill_md_bytes": 7488,
     "files": 61,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "finishing-a-development-branch",
@@ -62,7 +66,8 @@
     "source_path": "skills/finishing-a-development-branch",
     "skill_md_bytes": 11376,
     "files": 1,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "frontend-design",
@@ -75,7 +80,8 @@
     "source_path": "skills/frontend-design",
     "skill_md_bytes": 9390,
     "files": 2,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "internal-comms",
@@ -88,7 +94,8 @@
     "source_path": "skills/internal-comms",
     "skill_md_bytes": 1511,
     "files": 6,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "mcp-builder",
@@ -99,7 +106,8 @@
     "source_path": "skills/mcp-builder",
     "skill_md_bytes": 11129,
     "files": 11,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "pdf",
@@ -113,7 +121,8 @@
     "source_path": "skills/pdf",
     "skill_md_bytes": 8058,
     "files": 12,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "pptx",
@@ -124,7 +133,8 @@
     "source_path": "skills/pptx",
     "skill_md_bytes": 28365,
     "files": 58,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "receiving-code-review",
@@ -137,7 +147,8 @@
     "source_path": "skills/receiving-code-review",
     "skill_md_bytes": 6203,
     "files": 1,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "requesting-code-review",
@@ -150,7 +161,8 @@
     "source_path": "skills/requesting-code-review",
     "skill_md_bytes": 2522,
     "files": 2,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "skill-creator",
@@ -161,7 +173,8 @@
     "source_path": "skills/skill-creator",
     "skill_md_bytes": 33168,
     "files": 18,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "subagent-driven-development",
@@ -174,7 +187,8 @@
     "source_path": "skills/subagent-driven-development",
     "skill_md_bytes": 19980,
     "files": 16,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "systematic-debugging",
@@ -188,7 +202,8 @@
     "source_path": "skills/systematic-debugging",
     "skill_md_bytes": 9536,
     "files": 6,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "test-driven-development",
@@ -201,7 +216,8 @@
     "source_path": "skills/test-driven-development",
     "skill_md_bytes": 9578,
     "files": 2,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "using-git-worktrees",
@@ -214,7 +230,8 @@
     "source_path": "skills/using-git-worktrees",
     "skill_md_bytes": 8671,
     "files": 1,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "verification-before-completion",
@@ -227,7 +244,8 @@
     "source_path": "skills/verification-before-completion",
     "skill_md_bytes": 3646,
     "files": 1,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "web-artifacts-builder",
@@ -240,7 +258,8 @@
     "source_path": "skills/web-artifacts-builder",
     "skill_md_bytes": 3087,
     "files": 4,
-    "excluded_binary_files": 1
+    "excluded_binary_files": 0,
+    "binary_files_added": 1
   },
   {
     "name": "webapp-testing",
@@ -253,7 +272,8 @@
     "source_path": "skills/webapp-testing",
     "skill_md_bytes": 3913,
     "files": 6,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "writing-plans",
@@ -266,7 +286,8 @@
     "source_path": "skills/writing-plans",
     "skill_md_bytes": 10307,
     "files": 1,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   },
   {
     "name": "xlsx",
@@ -279,6 +300,7 @@
     "source_path": "skills/xlsx",
     "skill_md_bytes": 9770,
     "files": 53,
-    "excluded_binary_files": 0
+    "excluded_binary_files": 0,
+    "binary_files_added": 0
   }
 ]
