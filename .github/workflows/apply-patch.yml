@@ -1,0 +1,53 @@
+name: Apply patch
+on:
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: "Patch file path inside this repo (must be under patches/, .patch or .diff)"
+        required: true
+      branch:
+        description: "New branch name (dev/..., feat/... or tools/...)"
+        required: true
+      title:
+        description: "PR title"
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Validate inputs
+        env:
+          PATCH: ${{ inputs.patch }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          [[ "$BRANCH" =~ ^(dev|feat|tools)/[A-Za-z0-9._-]+$ ]] || { echo "::error::branch must match (dev|feat|tools)/name"; exit 1; }
+          [[ "$PATCH" =~ ^patches/[A-Za-z0-9._/-]+\.(patch|diff)$ ]] && [[ "$PATCH" != *..* ]] || { echo "::error::patch must be under patches/ and end with .patch or .diff"; exit 1; }
+          [ -f "$PATCH" ] || { echo "::error::patch file not found"; exit 1; }
+          git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1 && { echo "::error::branch already exists"; exit 1; } || true
+      - name: Apply on a new branch
+        env:
+          PATCH: ${{ inputs.patch }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          git config user.name "company-bot"
+          git config user.email "company-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git apply --check "$PATCH"
+          git apply --index "$PATCH"
+          git rm -q --cached "$PATCH" || true
+          git commit -m "Apply $PATCH"
+          git push origin "$BRANCH"
+      - name: Open PR (never merges)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          gh pr create --base main --head "$BRANCH" --title "${TITLE:-Apply patch ${BRANCH}}" --body "Opened by apply-patch workflow. Merge requires Jana's recorded approval."
