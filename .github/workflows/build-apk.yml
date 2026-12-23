@@ -27,6 +27,7 @@ jobs:
           mkdir -p www
           cp index.html skills.html voices.html www/
           mkdir -p www/skills && cp skills/manifest.json www/skills/
+          echo "{\"version\":\"1.0.${{ github.run_number }}\"}" > www/version.json
       - name: Block secrets inside the app
         run: |
           if grep -rEI "service_role|ghp_|github_pat_|gsk_|AIza|BEGIN (RSA |EC )?PRIVATE KEY" www; then
@@ -36,11 +37,21 @@ jobs:
       - name: Install Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/speech-recognition@6 @capacitor-community/text-to-speech@6 @capacitor/push-notifications@6
       - name: Add Android and sync
         run: |
           npx cap add android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<queries><intent><action android:name="android.speech.RecognitionService"/></intent></queries>\n    <application#' "$M"
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n</manifest>#' "$M"
           npx cap sync android
+      - name: Firebase config for push
+        env:
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GS" ]; then echo "no GOOGLE_SERVICES_JSON secret, push disabled"; exit 0; fi
+          if [ "${GS:0:1}" = "{" ]; then printf '%s' "$GS" > android/app/google-services.json; else printf '%s' "$GS" | base64 -d > android/app/google-services.json; fi
+          python3 -c "import json;d=json.load(open('android/app/google-services.json'));print('google-services.json ok, package:',d['client'][0]['client_info']['android_client_info']['package_name'])"
       - name: Set version
         run: |
           VN="1.0.${{ github.run_number }}"
