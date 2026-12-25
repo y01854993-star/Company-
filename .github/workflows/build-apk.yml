@@ -37,7 +37,7 @@ jobs:
       - name: Install Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/speech-recognition@6 @capacitor-community/text-to-speech@6 @capacitor/push-notifications@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/speech-recognition@6.0.1 @capacitor-community/text-to-speech@5.1.0 @capacitor/push-notifications@6.0.5
       - name: Add Android and sync
         run: |
           npx cap add android
